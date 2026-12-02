@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff3f7">
+<title>드론 동아리 1분 영상 만들기 | 슬라이드 가이드</title>
+<style>
+:root{--ink:#30364b;--muted:#6e7488;--pink:#ffe0eb;--lav:#e8e2ff;--blue:#e0f2ff;--mint:#def5e9;--yellow:#fff1c9;--purple:#7567c7;--line:#ece8f1}
+*{box-sizing:border-box}body{margin:0;background:#f5f4fb;color:var(--ink);font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif}
+.deck{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:16px}
+.top{width:min(1080px,100%);display:flex;align-items:center;justify-content:space-between;padding:4px 5px 12px;color:var(--muted);font-size:13px}
+.brand{font-weight:900;color:#6155a5;letter-spacing:-.3px}.counter{font-weight:800;font-variant-numeric:tabular-nums}
+.stage{width:min(1080px,100%);flex:1;display:flex;align-items:center;justify-content:center}
+.slide{display:none;width:100%;min-height:min(690px,calc(100svh - 150px));background:#fff;border:1px solid #eee9f2;border-radius:30px;box-shadow:0 18px 50px #544a7615;padding:clamp(22px,4vw,48px);position:relative;overflow:hidden}
+.slide.active{display:block;animation:enter .28s ease}
+@keyframes enter{from{opacity:.35;transform:translateX(12px)}to{opacity:1;transform:none}}
+.slide:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:#f7eaff;right:-110px;top:-120px;z-index:0}
+.content{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:7px 13px;background:#f2efff;color:#6559a9;font-size:13px;font-weight:900}
+h1{font-size:clamp(34px,6vw,66px);line-height:1.12;letter-spacing:-2px;margin:20px 0 15px}
+h2{font-size:clamp(26px,4vw,42px);letter-spacing:-1.2px;line-height:1.2;margin:14px 0}
+h3{font-size:18px;margin:0 0 9px}p{line-height:1.65;color:#555d72;margin:8px 0}
+.sub{font-size:clamp(16px,2vw,20px);max-width:730px}
+.hero{background:linear-gradient(135deg,#ffe6ef,#eeebff 55%,#e2f7ef)}
+.hero:before{content:"";position:absolute;width:330px;height:330px;border-radius:50%;background:#ffffff75;right:4%;bottom:-190px}
+.hero-art{display:flex;gap:12px;margin-top:25px}.bubble{width:88px;height:88px;border-radius:28px;background:#ffffffbd;display:grid;place-items:center;font-size:43px;box-shadow:0 8px 22px #7567c71a}
+.pill{display:inline-block;background:#f3f0ff;border-radius:99px;padding:5px 10px;color:#6559a9;font-size:12px;font-weight:900;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 7px 20px #5148790b}
+.card.pink{background:#fff5f8}.card.blue{background:#f2f9ff}.card.mint{background:#f1fbf5}.card.yellow{background:#fffbef}
+.bigemoji{font-size:32px;margin-bottom:5px}.muted{font-size:13px;color:var(--muted)}
+.steps{display:grid;gap:12px;margin-top:17px}.step{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;padding:13px;border-radius:16px;background:#faf9fd;border:1px solid #f0edf5}
+.n{width:36px;height:36px;border-radius:13px;background:#e9e4ff;color:#6255aa;font-weight:1000;display:grid;place-items:center}
+.step b{display:block;margin-bottom:3px}.step p{font-size:14px;margin:0}
+.visualrow{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:14px}
+.phone{width:min(100%,320px);margin:auto;border:8px solid #343746;border-radius:31px;background:#fff;box-shadow:0 9px 0 #d8d5e1;padding:12px;position:relative}
+.phone:before{content:"";display:block;width:75px;height:12px;background:#343746;border-radius:0 0 10px 10px;position:absolute;top:-1px;left:50%;transform:translateX(-50%)}
+.ph-head{text-align:center;font-size:13px;font-weight:900;padding:9px 0;border-bottom:1px solid #eee}
+.ph-title{font-size:14px;font-weight:900;margin:11px 0 7px}
+.thumbgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.thumb{height:65px;border-radius:8px;background:linear-gradient(135deg,#d5edff,#e7e0ff 60%,#ffe2e9);display:grid;place-items:center;font-size:23px;position:relative}
+.thumb.sel:after{content:"✓";position:absolute;right:4px;top:3px;background:#7667c7;color:white;border-radius:50%;width:18px;height:18px;font-size:12px;display:grid;place-items:center}
+.btnline{display:flex;gap:6px;margin-top:10px}.fakebtn{flex:1;text-align:center;padding:8px 3px;background:#f0edff;color:#6055a4;border-radius:9px;font-size:11px;font-weight:900}
+.timeline{display:flex;gap:4px;margin:12px 0}.clip{height:48px;flex:1;border-radius:8px;background:linear-gradient(135deg,#d5efff,#e8e1ff);display:grid;place-items:center;font-size:10px;font-weight:900;color:#4d5570;position:relative}
+.clip:nth-child(2){background:linear-gradient(135deg,#ffe0e9,#fff0c9)}.clip:nth-child(3){background:linear-gradient(135deg,#dff5e9,#dcefff)}
+.toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}.tool{text-align:center;background:#f7f6fb;border-radius:9px;padding:8px 2px;font-size:10px}.tool strong{display:block;font-size:17px}
+.arrow{font-size:26px;color:#a395dc;text-align:center;font-weight:900}
+.callout{background:#f6f3ff;border-left:4px solid #9d8de4;padding:12px 14px;border-radius:0 13px 13px 0;margin-top:13px;font-size:14px;color:#55516c}
+.warning{background:#fff8e9;border-left-color:#e8bd65}
+.video{aspect-ratio:16/9;width:100%;border:0;border-radius:18px;background:#111}
+.actions{width:min(1080px,100%);display:flex;align-items:center;gap:10px;padding:14px 0 4px}
+button{border:0;border-radius:14px;padding:12px 18px;font-weight:900;cursor:pointer;font-size:14px}
+.nav{background:var(--purple);color:white;min-width:105px}.nav:disabled{opacity:.35;cursor:not-allowed}.ghost{background:#fff;color:#6559a9;border:1px solid #e4def5}
+.progress{height:7px;background:#e7e3ef;border-radius:99px;flex:1;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#f4a9c4,#9989e5,#83d5b4);transition:width .25s}
+.dots{display:flex;gap:5px}.dot{width:8px;height:8px;border-radius:50%;background:#d7d2e3}.dot.on{background:#7567c7}
+.footerhint{margin-left:auto;font-size:12px;color:#85899a}
+a{color:#6559aa;font-weight:800}
+@media(max-width:700px){.deck{padding:9px}.slide{min-height:calc(100svh - 135px);border-radius:22px;padding:22px 18px}.grid,.visualrow{grid-template-columns:1fr}.phone{max-width:285px}.visualrow .phone{order:2}.visualrow .explain{order:1}.footerhint{display:none}.dots{display:none}.nav{min-width:80px;padding:12px 10px}.actions{gap:7px}}
+@media print{body{background:#fff}.deck{display:block;padding:0}.top,.actions{display:none}.stage{display:block}.slide{display:block!important;min-height:0;page-break-after:always;box-shadow:none;border:0;border-radius:0}.slide:after{display:none}}
+</style>
+</head>
+<body>
+<div class="deck">
+ <div class="top"><div class="brand">🚁 우리들의 하늘 기록</div><div class="counter" id="counter">01 / 09</div></div>
+ <main class="stage">
+  <section class="slide hero active">
+   <div class="content">
+    <span class="eyebrow">중학교 1·2·3학년 드론 동아리</span>
+    <h1>우리들의 하늘 기록<br>1분 영상 만들기!</h1>
+    <p class="sub">드론으로 촬영한 장면을 골라 스마트폰 갤러리의 <b>스튜디오</b> 기능으로 편집해요. 한 장씩 넘기며 따라 해 봅시다.</p>
+    <div class="hero-art"><div class="bubble">🚁</div><div class="bubble">📱</div><div class="bubble">🎬</div><div class="bubble">🎵</div></div>
+    <div class="callout">👉 아래쪽 <b>다음 ▶</b> 버튼을 눌러 슬라이드를 넘겨요. 키보드 ← → 방향키도 사용할 수 있어요.</div>
+   </div>
+  </section>
+
+  <section class="slide"><div class="content">
+   <span class="eyebrow">STEP 1 · 오늘 만들 작품</span><h2>딱 1분!<br>동아리 활동 하이라이트</h2>
+   <div class="grid">
+    <div class="card pink"><div class="bigemoji">⏱️</div><h3>40~60초</h3><p>길게 만들 필요 없어요. 가장 멋진 순간만 골라요.</p></div>
+    <div class="card blue"><div class="bigemoji">🎞️</div><h3>영상 5~8개</h3><p>이륙, 하늘 풍경, 조종하는 모습, 착륙 장면을 골라요.</p></div>
+    <div class="card mint"><div class="bigemoji">🎧</div><h3>음악 1곡</h3><p>영상 분위기에 어울리는 음악을 골라요.</p></div>
+    <div class="card yellow"><div class="bigemoji">💬</div><h3>짧은 제목</h3><p>예: '우리들의 첫 비행', '하늘을 담다'</p></div>
+   </div>
+   <div class="callout">추천 흐름: 인트로 5초 → 드론 비행·풍경 30초 → 친구들의 활동 15초 → 엔딩 5초</div>
+  </div></section>
+
+  <section class="slide"><div class="content">
+   <span class="eyebrow">STEP 2 · 갤럭시 스튜디오 열기</span><h2>갤러리에서<br>스튜디오를 찾아요</h2>
+   <div class="visualrow">
+    <div class="explain">
+     <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>갤러리 앱 실행</b><p>홈 화면에서 꽃 모양 갤러리 아이콘을 눌러요.</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>메뉴(≡) 누르기</b><p>갤러리 화면 아래쪽 또는 메뉴 영역에서 '스튜디오'를 찾아요.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>새 프로젝트 시작</b><p>스튜디오 화면에서 새 프로젝트를 눌러요.</p></div></div>
+     </div>
+     <div class="callout warning">기종에 따라 메뉴 위치가 달라요. '스튜디오'가 없으면 갤러리 메뉴(≡) 또는 더보기(⋮)를 확인해요.</div>
+    </div>
+    <div class="phone">
+     <div class="ph-head">갤러리</div>
+     <div class="ph-title">사진　앨범　스토리</div>
+     <div class="thumbgrid"><div class="thumb">🌄</div><div class="thumb">🚁</div><div class="thumb">🏞️</div><div class="thumb">🌳</div><div class="thumb">🎥</div><div class="thumb">☁️</div></div>
+     <div class="btnline"><div class="fakebtn">사진</div><div class="fakebtn">앨범</div><div class="fakebtn">스토리</div></div>
+     <div class="ph-title">☰ 메뉴</div>
+     <div class="card" style="padding:9px;margin:5px 0;background:#f5f2ff;border-color:#e4defa"><b>🎬 스튜디오</b><div class="muted">새 프로젝트 시작</div></div>
+     <div class="muted">화면 구성 이해를 위한 재현 이미지</div>
+    </div>
+   </div>
+  </div></section>
+
+  <section class="slide"><div class="content">
+   <span class="eyebrow">STEP 3 · 영상 불러오기</span><h2>쓸 장면을 골라<br>프로젝트에 담아요</h2>
+   <div class="visualrow">
+    <div class="phone">
+     <div class="ph-head">새 프로젝트 시작</div><div class="ph-title">동영상과 사진 선택</div>
+     <div class="thumbgrid">
+      <div class="thumb sel">🚁</div><div class="thumb sel">🏞️</div><div class="thumb">🌳</div>
+      <div class="thumb sel">🎮</div><div class="thumb sel">🛬</div><div class="thumb">☁️</div>
+     </div>
+     <div class="btnline"><div class="fakebtn">최근 항목</div><div class="fakebtn">앨범</div></div>
+     <div class="card" style="padding:10px;margin-top:12px;background:#f2efff"><b>선택한 항목 4개</b><p class="muted">이륙 → 풍경 → 조종 → 착륙</p></div>
+     <div class="fakebtn" style="margin-top:10px;background:#7567c7;color:white">다음 / 영상 만들기</div>
+     <div class="muted" style="text-align:center;margin-top:8px">화면 구성 이해를 위한 재현 이미지</div>
+    </div>
+    <div class="explain">
+     <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>촬영 영상 선택</b><p>드론 영상 5~8개를 눌러 체크 표시해요.</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>순서 생각하기</b><p>이륙 → 비행 → 풍경 → 조종 활동 → 착륙 순서가 자연스러워요.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>영상 만들기</b><p>선택을 마치고 다음 또는 만들기 버튼을 눌러요.</p></div></div>
+     </div>
+     <div class="callout">흔들린 장면, 너무 어두운 장면, 같은 장면이 반복되는 영상은 과감히 빼요.</div>
+    </div>
+   </div>
+  </div></section>
+
+  <section class="slide"><div class="content">
+   <span class="eyebrow">STEP 4 · 순서와 길이 편집</span><h2>필요한 장면만 남기고<br>짧고 빠르게!</h2>
+   <div class="visualrow">
+    <div class="explain">
+     <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>클립 순서 바꾸기</b><p>타임라인의 영상 조각을 길게 눌러 원하는 위치로 옮겨요.</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>영상 길이 줄이기</b><p>클립을 누르고 양 끝 조절점을 움직여 앞뒤의 불필요한 부분을 잘라요.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>재생해서 확인</b><p>각 장면이 자연스럽게 이어지는지 확인해요.</p></div></div>
+     </div>
+     <div class="callout">한 장면은 보통 3~7초! 멋진 항공 풍경은 8초 정도 보여줘도 좋아요.</div>
+    </div>
+    <div class="phone">
+     <div class="ph-head">프로젝트 편집</div>
+     <div class="mini-preview" style="height:115px;border-radius:12px;background:linear-gradient(140deg,#bfe6ff,#d6d4ff 55%,#c5efd9);display:grid;place-items:center;font-size:38px">🚁</div>
+     <div class="ph-title">타임라인</div>
+     <div class="timeline"><div class="clip">이륙</div><div class="clip">풍경</div><div class="clip">비행</div><div class="clip">착륙</div></div>
+     <div style="height:5px;background:#e7e2f4;border-radius:9px;position:relative"><div style="height:5px;width:65%;background:#8c7bd5;border-radius:9px"></div></div>
+     <div class="toolbar"><div class="tool"><strong>✂️</strong>자르기</div><div class="tool"><strong>↔️</strong>순서</div><div class="tool"><strong>⏱</strong>길이</div><div class="tool"><strong>▶️</strong>미리보기</div></div>
+     <div class="muted" style="text-align:center;margin-top:8px">편집 개념을 보여주는 재현 화면</div>
+    </div>
+   </div>
+  </div></section>
+
+  <section class="slide"><div class="content">
+   <span class="eyebrow">STEP 5 · 장면 전환과 음악</span><h2>영상에 리듬을<br>만들어 봐요</h2>
+   <div class="visualrow">
+    <div class="phone">
+     <div class="ph-head">편집 도구</div>
+     <div class="ph-title">장면 전환</div>
+     <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px;margin:0">
+      <div class="tool"><strong>✨</strong>페이드</div><div class="tool"><strong>➡️</strong>밀기</div><div class="tool"><strong>🔀</strong>디졸브</div><div class="tool"><strong>⏭️</strong>없음</div>
+     </div>
+     <hr style="border:0;border-top:1px solid #eee;margin:12px 0">
+     <div class="ph-title">배경 음악</div>
+     <div class="card" style="padding:9px;margin:6px 0;background:#f4f1ff">🎵 신나는 여행　　▶</div>
+     <div class="card" style="padding:9px;margin:6px 0;background:#effaf4">🎵 잔잔한 하루　　▶</div>
+     <div class="toolbar"><div class="tool"><strong>🔉</strong>음량</div><div class="tool"><strong>🎵</strong>음악</div><div class="tool"><strong>⏱</strong>시작</div><div class="tool"><strong>▶️</strong>듣기</div></div>
+     <div class="muted" style="text-align:center;margin-top:8px">편집 개념을 보여주는 재현 화면</div>
+    </div>
+    <div class="explain">
+     <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>전환 효과 누르기</b><p>영상과 영상 사이의 전환 아이콘을 눌러 효과를 골라요.</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>음악 추가하기</b><p>음악 메뉴에서 앱이 제공하는 음원이나 사용 허가된 음악을 선택해요.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>음량 조절하기</b><p>친구 목소리가 있다면 배경 음악을 작게 줄여요.</p></div></div>
+     </div>
+     <div class="callout warning">전환 효과는 1~2종류만 사용해도 충분해요. 음악은 저작권 사용이 허용된 음원을 선택해요.</div>
+    </div>
+   </div>
+  </div></section>
+
+  <section class="slide"><div class="content">
+   <span class="eyebrow">STEP 6 · 제목과 스티커</span><h2>우리 동아리만의<br>이름을 붙여요</h2>
+   <div class="visualrow">
+    <div class="explain">
+     <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>텍스트 메뉴 선택</b><p>제목을 넣고 싶은 위치에서 텍스트 또는 T 아이콘을 눌러요.</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>짧은 문장 입력</b><p>'우리들의 첫 비행', '하늘을 담다'처럼 짧고 크게 써요.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>스티커는 조금만</b><p>드론, 별, 구름 스티커를 필요한 곳에만 넣어요.</p></div></div>
+     </div>
+     <div class="callout">글자는 화면 가장자리나 중요한 풍경을 가리지 않도록 배치해요.</div>
+    </div>
+    <div class="phone">
+     <div class="ph-head">텍스트 / 스티커</div>
+     <div style="height:170px;border-radius:13px;background:linear-gradient(145deg,#b9e2ff,#d9d0ff 55%,#d5f1df);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-shadow:0 2px 5px #566080">
+      <div style="font-size:35px">🚁</div><div style="font-weight:1000;font-size:18px">우리들의 첫 비행!</div><div>✦　☁️　✦</div>
+     </div>
+     <div class="toolbar"><div class="tool"><strong>Ｔ</strong>텍스트</div><div class="tool"><strong>🎨</strong>글자색</div><div class="tool"><strong>✨</strong>스티커</div><div class="tool"><strong>↔️</strong>위치</div></div>
+     <div class="card" style="padding:10px;margin-top:10px"><b>제목 예시</b><p class="muted">우리들의 하늘 기록 / 드론 동아리 활동 / 함께 날아오르다</p></div>
+     <div class="muted" style="text-align:center;margin-top:8px">완성 모습 예시</div>
+    </div>
+   </div>
+  </div></section>
+
+  <section class="slide"><div class="content">
+   <span class="eyebrow">STEP 7 · 저장하기</span><h2>완성! 영상 파일로<br>저장해요</h2>
+   <div class="grid">
+    <div class="card mint"><div class="bigemoji">▶️</div><h3>처음부터 끝까지 재생</h3><p>영상 길이, 음악 소리, 제목 위치를 마지막으로 확인해요.</p></div>
+    <div class="card blue"><div class="bigemoji">💾</div><h3>저장 / 내보내기</h3><p>저장 또는 내보내기 버튼을 눌러 동영상 파일로 만들어요.</p></div>
+    <div class="card pink"><div class="bigemoji">📂</div><h3>갤러리에서 확인</h3><p>저장된 영상이 갤러리에 있는지 열어서 확인해요.</p></div>
+    <div class="card yellow"><div class="bigemoji">🏷️</div><h3>파일 이름 정하기</h3><p>예: 1학년_홍길동_드론동아리.mp4</p></div>
+   </div>
+   <div class="callout warning">원본 드론 촬영 영상은 제출이 끝날 때까지 삭제하지 마세요. 공유 전에는 친구 얼굴·이름이 공개되어도 괜찮은지 확인해요.</div>
+  </div></section>
+
+  <section class="slide"><div class="content">
+   <span class="eyebrow">BONUS · 아이폰 사용자</span><h2>아이폰은 사진 앱 +<br>iMovie로 만들어요</h2>
+   <div class="steps">
+    <div class="step"><div class="n">1</div><div><b>사진 앱에서 드론 영상 확인</b><p>영상 열기 → 편집 → 양 끝을 움직여 필요한 부분만 남기고 완료해요.</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>iMovie에서 새 동영상</b><p>iMovie 실행 → 프로젝트 시작(+) → 동영상 → 사용할 클립 선택 → 동영상 생성.</p></div></div>
+    <div class="step"><div class="n">3</div><div><b>순서·길이·제목·음악 편집</b><p>타임라인의 클립을 선택해 자르고, '+' 메뉴에서 제목이나 오디오를 추가해요.</p></div></div>
+    <div class="step"><div class="n">4</div><div><b>사진 앱에 저장</b><p>완료 → 공유 → 비디오 저장을 눌러요.</p></div></div>
+   </div>
+   <div class="callout">갤럭시는 기본 갤러리의 스튜디오 기능을 중심으로, 아이폰은 여러 영상을 이어 붙이기 쉬운 무료 iMovie를 안내해요.</div>
+  </div></section>
+
+  <section class="slide"><div class="content">
+   <span class="eyebrow">MISSION COMPLETE · 제출 전 점검</span><h2>나의 1분 영상<br>최종 체크!</h2>
+   <div class="grid">
+    <div class="card pink"><h3>🎬 영상</h3><p>□ 1분 이내인가요?<br>□ 장면 순서가 자연스러운가요?<br>□ 흔들린 장면은 뺐나요?</p></div>
+    <div class="card blue"><h3>🎵 소리·글자</h3><p>□ 음악 소리가 적당한가요?<br>□ 제목이 잘 보이나요?<br>□ 효과를 너무 많이 쓰지 않았나요?</p></div>
+    <div class="card mint"><h3>💾 저장</h3><p>□ 갤러리에 저장했나요?<br>□ 파일 이름을 정했나요?<br>□ 완성본을 재생해 봤나요?</p></div>
+    <div class="card yellow"><h3>🤝 안전한 공유</h3><p>□ 친구 얼굴 공개를 확인했나요?<br>□ 음악 사용 권리를 확인했나요?<br>□ 촬영 허가 범위를 지켰나요?</p></div>
+   </div>
+   <div class="callout">🎉 잘했어요! 가장 마음에 드는 장면을 친구들과 함께 감상해 봅시다.</div>
+   <p class="muted" style="margin-top:15px">참고 영상: <a href="https://www.youtube.com/watch?v=TnSUwdJKy8w" target="_blank" rel="noopener">스마트폰 갤러리 스튜디오로 영상 만들기 (IB 96) ↗</a></p>
+  </div></section>
+ </main>
+ <div class="actions">
+  <button class="nav ghost" id="prev" onclick="move(-1)" disabled>◀ 이전</button>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="dots" id="dots"></div>
+  <span class="footerhint">← → 키로도 이동</span>
+  <button class="nav" id="next" onclick="move(1)">다음 ▶</button>
+ </div>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+const counter=document.getElementById('counter'),bar=document.getElementById('bar'),prev=document.getElementById('prev'),next=document.getElementById('next'),dots=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('span');d.className='dot'+(i===0?' on':'');d.title=`${i+1}번 슬라이드`;d.onclick=()=>show(i);dots.appendChild(d)});
+function show(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>s.classList.toggle('active',n===current));[...dots.children].forEach((d,n)=>d.classList.toggle('on',n===current));counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');bar.style.width=((current+1)/slides.length*100)+'%';prev.disabled=current===0;next.textContent=current===slides.length-1?'처음으로 ↺':'다음 ▶';}
+function move(dir){if(current===slides.length-1&&dir===1)show(0);else show(current+dir)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();move(1)}if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}});
+let touchX=0;document.querySelector('.stage').addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});document.querySelector('.stage').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>55)move(dx<0?1:-1)},{passive:true});
+show(0);
+</script>
+</body></html>
